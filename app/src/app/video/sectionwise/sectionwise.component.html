@@ -1,0 +1,43 @@
+<div class="sidebar">
+  <h4 class="sidebar-title">📂 Sections & Articles</h4>
+
+  <div
+    class="section-container"
+    cdkDropList
+    [cdkDropListData]="sections"
+    (cdkDropListDropped)="dropSection($event)"
+  >
+    @for (section of sections; track $index) {
+      <div class="section" cdkDrag>
+        <div class="section-header">
+          <i class="fa-solid fa-bars drag-handle" cdkDragHandle></i>
+          <span>{{ section.title }}</span>
+          <i
+            class="fa-solid fa-plus add-btn"
+            (click)="addArticle($index)"
+            title="Add Article"
+          ></i>
+        </div>
+
+        <div
+          class="article-box"
+          cdkDropList
+          [cdkDropListData]="section.articles"
+          (cdkDropListDropped)="dropArticle($event)"
+        >
+          @for (article of section.articles; track $index) {
+            <div class="article-item" cdkDrag>
+              <i class="fa-solid fa-grip-vertical drag-handle" cdkDragHandle></i>
+              <span>{{ article }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Add Section Button -->
+  <button class="add-section-btn" (click)="addSection()">
+    <i class="fa-solid fa-plus"></i> Add Section
+  </button>
+</div>

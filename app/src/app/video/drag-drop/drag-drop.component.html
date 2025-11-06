@@ -1,0 +1,31 @@
+<div class="container">
+  <h3>To Do</h3>
+  <div
+    cdkDropList
+    [cdkDropListData]="todo"
+    class="box"
+    (cdkDropListDropped)="drop($event)"
+  >
+    @for (item of todo; track $index) {
+      <div class="item" cdkDrag>
+        <i class="fa-solid fa-bars drag-handle" cdkDragHandle></i>
+        {{ item }}
+      </div>
+    }
+  </div>
+
+  <h3>Done</h3>
+  <div
+    cdkDropList
+    [cdkDropListData]="done"
+    class="box"
+    (cdkDropListDropped)="drop($event)"
+  >
+    @for (item of done; track $index) {
+      <div class="item" cdkDrag>
+        <i class="fa-solid fa-bars drag-handle" cdkDragHandle></i>
+        {{ item }}
+      </div>
+    }
+  </div>
+</div>
